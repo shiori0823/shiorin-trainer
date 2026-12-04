@@ -9,12 +9,14 @@ const FS = "Yu Mincho";   // 見出し＝明朝体
 const W = 10, H = 5.625;
 
 /* ---- 版の切り替え ----
-   node build.js            … 通常版（できたのかけらワークショップ）
+   node build.js            … 1回目（試合が楽しみになるメンタルトレーニング）
    node build.js kokusupo   … 国スポ振り返り編                        */
 const EDITIONS = {
   default: {
     file: "seminar-dekita.pptx",
-    tag:  "「私、ちゃんと進んでた」に気づく90分",
+    deckTitle: "試合が楽しみになる\nメンタルトレーニング",
+    deckTitleSize: 38,
+    tag:  "1回目｜何を目指すかを決める60分",
     edition: null,
     sub:  "絶対に取りたい記録、勝ちたい試合があるパワーリフターへ。",
     lead: "今日は、「メンタルを強くする方法」ではなく、\n" +
@@ -38,6 +40,8 @@ const EDITIONS = {
   },
   kokusupo: {
     file: "seminar-kokusupo.pptx",
+    deckTitle: "できたのかけら\nワークショップ",
+    deckTitleSize: 44,
     tag:  "国スポ振り返り編",
     edition: "あの期間から、次の一本を決める90分",
     sub:  "国スポに向けて、ここまで積み上げてきた選手へ。",
@@ -70,7 +74,7 @@ if (!ED) { console.error("版が見つかりません:", process.argv[2]); proce
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 pres.author = "しおりん";
-pres.title = "できたのかけらワークショップ｜90分セミナー";
+pres.title = ED.deckTitle.replace("\n","") + "｜" + ED.tag;
 
 let no = 0;
 function slide(phase, { dark = false, bg, numLeft = false } = {}) {
@@ -164,7 +168,7 @@ async function build() {
   s = slide(null, { bg:C.warm });
   s.addText(ED.tag, T({ x:0.7, y:0.8, w:8.6, h:0.45,
     fontSize:18, bold:true, color:C.wine, charSpacing:1 }));
-  title(s, "できたのかけら\nワークショップ", { x:0.7, y:1.32, w:8.6, size:44 });
+  title(s, ED.deckTitle, { x:0.7, y:1.32, w:8.6, size:ED.deckTitleSize });
   if (ED.edition) s.addText(ED.edition, T({ x:0.7, y:3.18, w:8.6, h:0.4,
     fontSize:16, bold:true, color:C.bright }));
   s.addShape(pres.ShapeType.rect, { x:0.7, y:3.66, w:1.3, h:0.04,
@@ -177,12 +181,12 @@ async function build() {
   s = slide("はじめに");
   title(s, ED.painTitle, { size:30 });
   bullets(s, ED.pains, { y:1.82, size:17.5, gap:0.47 });
-  band(s, "1つでもあったら、今日の90分はあなたのための時間です。",
+  band(s, "1つでもあったら、この60分はあなたのための時間です。",
     { y:4.68, h:0.57, size:18 });
 
   s = slide("はじめに");
   title(s, "今日のゴール", { size:32 });
-  s.addText("90分後、", T({ x:0.5, y:1.9, w:9, h:0.4, fontSize:18, color:C.soft }));
+  s.addText("60分後、", T({ x:0.5, y:1.9, w:9, h:0.4, fontSize:18, color:C.soft }));
   card(s, ["「もっとメンタルを強くしなきゃ」　ではなく"],
     { y:2.4, w:9, size:18, gap:0.72, tint:C.greyBg, col:C.grey });
   card(s, ["「今の自分には、すでにこんな力がある」",
@@ -331,7 +335,7 @@ async function build() {
 
   /* ============ できたのかけら（18–25） ============ */
   s = slide("できたのかけら");
-  title(s, "ここから、体験します", { size:34 });
+  title(s, "ここから、やっていきます", { size:34 });
   s.addText("今日使うのが「できたのかけら」です。", T({ x:0.5, y:1.95, w:9, h:0.45,
     fontSize:19, color:C.soft }));
   s.addShape(pres.ShapeType.roundRect, { x:0.5, y:2.7, w:9, h:1.85,
@@ -573,40 +577,6 @@ async function build() {
   band(s, "事実と解釈を分けるだけでも、次の行動は変わります。",
     { y:4.2, h:0.85, size:20 });
 
-  /* ============ 受講された方の変化（41–43） ============ */
-  s = slide("受講された方の変化");
-  title(s, "「もっと頑張らなきゃ」から変わった選手", { size:29 });
-  s.addShape(pres.ShapeType.roundRect, { x:0.5, y:1.9, w:9, h:0.9,
-    fill:{ color:C.greyBg }, line:{ color:C.greyBg }, rectRadius:0.07 });
-  s.addText("以前は「できていないから、もっと頑張らないと」と考えていました。",
-    T({ x:0.9, y:1.9, w:8.2, h:0.9, fontSize:18, color:C.grey, valign:"middle" }));
-  body(s, "でも、自分の「できた」を意識して積み重ねるようになり、\nこう話してくれました。",
-    { y:3.05, h:0.9, size:18, ls:28 });
-  band(s, "「チャレンジすることが楽しく、失敗が怖くなくなった」",
-    { y:4.15, h:0.95, size:21 });
-
-  s = slide("受講された方の変化");
-  title(s, "目標が「願い」から「行動」に変わった選手", { size:28 });
-  s.addShape(pres.ShapeType.roundRect, { x:0.5, y:1.85, w:9, h:0.85,
-    fill:{ color:C.greyBg }, line:{ color:C.greyBg }, rectRadius:0.07 });
-  s.addText("以前は「スクワット140kgを挙げたい！」という目標でした。",
-    T({ x:0.9, y:1.85, w:8.2, h:0.85, fontSize:18, color:C.grey, valign:"middle" }));
-  body(s, "そこから「そのために何をやる？」まで考えることで、\n" +
-          "技術や日々の行動を具体的に見直せるようになりました。",
-    { y:2.95, h:1.1, size:18, ls:30 });
-  band(s, "「何をすればいいかが明確になる」という変化が生まれています。",
-    { y:4.2, h:0.85, size:19, mincho:false });
-
-  s = slide("受講された方の変化");
-  title(s, "700kgを狙う選手も同じ", { size:33 });
-  body(s, "目標は高くていい。\n" +
-          "でも、700kgだけが成功で、699kg以下は全部失敗、ではありません。\n\n" +
-          "120・100・80を持つことで、高い目標を狙いながら、今の成長も見失わない。",
-    { y:1.9, h:2.2, size:18, ls:30 });
-  band(s, "高い目標と自己信頼は、両立できます。", { y:4.2, h:0.85, size:22 });
-  s.addText("受講された方の体験であり、同じ結果を保証するものではありません。",
-    T({ x:0.5, y:5.15, w:8.2, h:0.3, fontSize:11, color:C.muted }));
-
   /* ============ メンタルトレーニングとは（44–47） ============ */
   s = slide("メンタルトレーニングとは");
   title(s, "今日やったことが、メンタルトレーニングです", { size:28 });
@@ -671,7 +641,7 @@ async function build() {
   title(s, "今日の「できたのかけら」", { size:30, color:C.pink, y:0.95 });
   s.addText("最後に1つ書いてください。", T({ x:0.5, y:1.6, w:9, h:0.45,
     fontSize:19, color:C.pale }));
-  ["今日90分参加した。","自分のことを考えた。","目標を書いた。","やることを決めた。"]
+  ["今日のセッションに出た。","自分のことを考えた。","目標を書いた。","やることを決めた。"]
     .forEach((t,i)=>{
       const col = i % 2, row = Math.floor(i/2);
       s.addShape(pres.ShapeType.roundRect, { x:0.5 + col*4.6, y:2.25 + row*0.85, w:4.4, h:0.72,
@@ -717,7 +687,7 @@ async function build() {
   });
   s.addText("を振り返りながら、「自分はどうやって進んできたか」を見つけます。",
     T({ x:0.5, y:3.88, w:9, h:0.4, fontSize:17, color:C.soft }));
-  s.addText("ワークショップのあとも、練習や試合の振り返りに繰り返し使えます。",
+  s.addText("このあとも、練習や試合の振り返りに繰り返し使えます。",
     T({ x:0.5, y:4.26, w:9, h:0.32, fontSize:14, color:C.muted }));
   band(s, "「できた」は、探せば増える。", { y:4.68, h:0.55, size:19 });
 
@@ -739,116 +709,24 @@ async function build() {
     T({ x:0.5, y:3.95, w:9, h:0.4, fontSize:17, color:C.soft }));
   band(s, "振り返りを、次の一本へ。", { y:4.55, h:0.68, size:20 });
 
-  /* ============ 個別相談へ（53–56） ============ */
-  s = slide("ここから先");
-  title(s, "ここから先は、一人ひとり違います", { size:32 });
-  s.addShape(pres.ShapeType.roundRect, { x:0.5, y:1.9, w:9, h:0.85,
-    fill:{ color:C.deep }, line:{ color:C.deep }, rectRadius:0.07 });
-  s.addText("同じ「試合で怖くなる」でも、原因は同じではありません。",
-    T({ x:0.9, y:1.9, w:8.2, h:0.85, fontSize:20, bold:true, color:C.white,
-      valign:"middle", fontFace:FS }));
-  ["失敗経験","目標設定","他人との比較","準備不足への不安","試技前の思考"].forEach((t,i)=>{
-    const col = i % 3, row = Math.floor(i/3);
-    s.addShape(pres.ShapeType.roundRect, { x:0.5 + col*3.05, y:3.05 + row*0.75, w:2.85, h:0.63,
+  /* ============ 2回目に向けて（53–54） ============ */
+  s = slide("2回目に向けて");
+  title(s, "2回目までに、やること", { size:32 });
+  s.addText("今日決めたことを、やって、記録するだけです。", T({ x:0.5, y:1.78, w:9, h:0.42,
+    fontSize:18, color:C.soft }));
+  [["1","やること3つを、やる"],
+   ["2","やらないこと3つを、やらない"],
+   ["3","できたのかけらを書く（毎日でなくて大丈夫です）"]].forEach(([n,t],i)=>{
+    const y = 2.4 + i*0.72;
+    s.addShape(pres.ShapeType.roundRect, { x:0.5, y, w:9, h:0.6,
       fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.07 });
-    s.addText(t, T({ x:0.5 + col*3.05, y:3.05 + row*0.75, w:2.85, h:0.63, fontSize:16,
-      bold:true, color:C.wine, align:"center", valign:"middle" }));
+    s.addText(n, T({ x:0.85, y, w:0.6, h:0.6, fontSize:16, bold:true,
+      color:C.wine, valign:"middle" }));
+    s.addText(t, T({ x:1.5, y, w:7.6, h:0.6, fontSize:16.5, color:C.soft, valign:"middle" }));
   });
-  s.addText("だから、必要なトレーニングも変わります。", T({ x:0.5, y:4.72, w:8.2, h:0.45,
-    fontSize:19, bold:true, color:C.wine }));
+  band(s, "うまくいかなかった日も、そのまま書いてください。", { y:4.68, h:0.57, size:18 });
 
-  s = slide("ここから先", { dark:true, numLeft:true });
-  s.addText("次の試合が決まっている方へ", T({ x:0.5, y:0.85, w:6.3, h:0.4,
-    fontSize:17, color:C.pink }));
-  s.addText([
-    { text:"60分×2回", options:{ fontSize:40, bold:true, color:C.white, fontFace:FS } },
-    { text:"　で、つくります", options:{ fontSize:26, bold:true, color:C.white, fontFace:FS } },
-  ], T({ x:0.5, y:1.3, w:6.3, h:0.95, valign:"middle" }));
-  s.addText("当日、これだけ見れば動ける紙を。", T({ x:0.5, y:2.38, w:6.3, h:0.35, fontSize:16, color:C.pale }));
-  ["狙う数字","第一試技の重量","当日の朝の段取り","お願いすること／しないこと",
-   "かけてほしい言葉","かけてほしくない言葉"]
-    .forEach((t,i)=>{
-      const col = i % 2, row = Math.floor(i/2);
-      s.addShape(pres.ShapeType.roundRect, { x:0.5 + col*3.15, y:2.82 + row*0.66, w:3.0, h:0.56,
-        fill:{ color:"3A0B12" }, line:{ color:"3A0B12" }, rectRadius:0.07 });
-      s.addText(t, T({ x:0.5 + col*3.15, y:2.82 + row*0.66, w:3.0, h:0.56, fontSize:13,
-        bold:true, color:C.white, align:"center", valign:"middle" }));
-    });
-  s.addText("＝ セコンド指示書", T({ x:0.5, y:4.85, w:6.3, h:0.4,
-    fontSize:18, bold:true, color:C.pink }));
-  // 申し込み用QRコード
-  s.addShape(pres.ShapeType.roundRect, { x:6.95, y:1.3, w:2.55, h:2.95,
-    fill:{ color:C.white }, line:{ color:C.white }, rectRadius:0.08 });
-  s.addImage({ path:"images/qr.png", x:7.3, y:1.55, w:1.85, h:1.85 });
-  s.addText("スマホのカメラで\n読み取ってください", T({ x:6.95, y:3.45, w:2.55, h:0.7,
-    fontSize:12, bold:true, color:C.deep, align:"center", lineSpacing:19 }));
-  s.addText("forms.gle/UFiioc2R9Jgg8DSq8", T({ x:6.95, y:4.4, w:2.55, h:0.32,
-    fontSize:10, color:C.pink, align:"center" }));
-  s.addText("Zoomのチャットにも貼ります", T({ x:6.95, y:4.78, w:2.55, h:0.32,
-    fontSize:10, color:"A5848C", align:"center" }));
-
-  s = slide("ここから先");
-  title(s, "こんな方に来てほしいです", { size:32 });
-  bullets(s, ["次の試合が、もう決まっている",
-              "はじめての試合で、当日の流れが不安",
-              "練習の力を試合でも出したい",
-              "一本の失敗を引きずりたくない",
-              "当日、何を考えればいいか決めておきたい",
-              "セコンドに何をどう頼めばいいか分からない"],
-    { y:1.95, size:18, gap:0.52 });
-
-  s = slide("ここから先");
-  title(s, "この先の話も、今日しておきます", { size:30 });
-  body(s, "「セコンド指示書をつくる 2回セッション」という\n" +
-          "オンラインの個別セッションをやっています。",
-    { y:1.8, h:1.2, size:18, ls:30 });
-  s.addShape(pres.ShapeType.roundRect, { x:0.5, y:3.1, w:9, h:0.85,
-    fill:{ color:C.deep }, line:{ color:C.deep }, rectRadius:0.07 });
-  s.addText("あとで探さなくていいように、先にお見せします。", T({ x:0.9, y:3.1, w:8.2, h:0.85,
-    fontSize:21, bold:true, color:C.white, valign:"middle", fontFace:FS }));
-  s.addText("今日申し込む必要はまったくありません。\n「そういうものがあるんだな」で大丈夫です。",
-    T({ x:0.5, y:4.15, w:8.6, h:0.9, fontSize:17, bold:true, color:C.wine, lineSpacing:28 }));
-
-  /* ============ 講座のご案内（57–61） ============ */
-  s = slide("2回セッションのご案内");
-  s.addText("パワーリフターのための", T({ x:0.5, y:0.82, w:8.6, h:0.4,
-    fontSize:18, bold:true, color:C.muted }));
-  s.addText("セコンド指示書をつくる 2回セッション", T({ x:0.5, y:1.2, w:8.6, h:0.75,
-    fontSize:30, bold:true, color:C.ink, fontFace:FS }));
-  s.addText("練習の力を、本番の力に。", T({ x:0.5, y:2.0, w:8.6, h:0.42,
-    fontSize:19, bold:true, color:C.wine, fontFace:FS }));
-  [["回数","2回　1回目＝試合の4〜6週間前／2回目＝1〜2週間前"],
-   ["1回","60分"],
-   ["形式","完全1対1／Zoom　※2回の間隔は試合日程に合わせます"],
-   ["対象","次の試合が決まっている方　※はじめての試合でも"]].forEach(([k,v],i)=>{
-    const y = 2.62 + i*0.6;
-    s.addShape(pres.ShapeType.roundRect, { x:0.5, y, w:8.6, h:0.52,
-      fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.06 });
-    s.addText(k, T({ x:0.85, y, w:1.4, h:0.52, fontSize:15, bold:true, color:C.wine, valign:"middle" }));
-    s.addText(v, T({ x:2.3, y, w:6.6, h:0.52, fontSize:15, color:C.soft, valign:"middle" }));
-  });
-
-  s = slide("2回セッションのご案内");
-  title(s, "2回の流れ", { size:32, y:0.8, h:0.8 });
-  [["1回目","自分が崩れる場面を特定する"],
-   ["1回目","目標を120点・100点・80点に分ける（3種目の内訳まで）"],
-   ["1回目","やらないこと3つ → やること3つを決める"],
-   ["あいだ","決めたことをやって、記録する（期間は固定しません）"],
-   ["2回目","狙う数字と第一試技を確定する／当日の朝の段取りを書く"],
-   ["2回目","セコンド指示書 完成"]].forEach(([n,t],i)=>{
-    const y = 1.78 + i*0.5;
-    const last = i === 5;
-    s.addShape(pres.ShapeType.roundRect, { x:0.5, y, w:8.6, h:0.44,
-      fill:{ color: last ? C.deep : C.rose }, line:{ color: last ? C.deep : C.rose }, rectRadius:0.06 });
-    s.addText(n, T({ x:0.85, y, w:1.3, h:0.44, fontSize:12, bold:true,
-      charSpacing:1, color: last ? C.pink : C.wine, valign:"middle" }));
-    s.addText(t, T({ x:2.3, y, w:6.6, h:0.44, fontSize:14, bold:last,
-      color: last ? C.white : C.soft, valign:"middle" }));
-  });
-  s.addText("2回の間隔は固定していません。あなたの大会日と現在地に合わせて決めます。",
-    T({ x:0.5, y:4.86, w:8.6, h:0.36, fontSize:14, color:C.muted }));
-
-  s = slide("2回セッションのご案内", { dark:true });
+  s = slide("2回目に向けて", { dark:true });
   s.addText("2回目が終わったときに、手元にあるもの", T({ x:0.5, y:0.88, w:8.6, h:0.4,
     fontSize:17, bold:true, color:C.pink }));
   s.addText("セコンド指示書", T({ x:0.5, y:1.28, w:8.6, h:0.8,
@@ -866,52 +744,6 @@ async function build() {
   });
   s.addText("「断る紙」ではなく「頼む紙」です。セコンドがいない方も作れます。",
     T({ x:0.5, y:4.62, w:8.6, h:0.35, fontSize:14, color:C.pink }));
-
-  s = slide("2回セッションのご案内");
-  title(s, "一人ひとり、中身が違います", { size:32, y:0.8, h:0.8 });
-  s.addText("たくさんの方へ一斉に教える講座ではありません。次の5つを見て、組み立てます。",
-    T({ x:0.5, y:1.72, w:8.6, h:0.4, fontSize:16, color:C.soft }));
-  ["次の大会","取りたい記録","過去の試合","考え方の特徴","必要なメンタルスキル"]
-    .forEach((t,i)=>{
-      const col = i % 3, row = Math.floor(i/3);
-      s.addShape(pres.ShapeType.roundRect, { x:0.5 + col*2.95, y:2.3 + row*0.72, w:2.75, h:0.6,
-        fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.07 });
-      s.addText(t, T({ x:0.5 + col*2.95, y:2.3 + row*0.72, w:2.75, h:0.6, fontSize:15,
-        bold:true, color:C.wine, align:"center", valign:"middle" }));
-    });
-  band(s, "だから、同じ内容を全員には渡しません。", { y:4.0, h:0.85, size:21 });
-
-  s = slide("2回セッションのご案内");
-  title(s, "受講料", { size:22, color:C.muted, y:0.85, h:0.5 });
-  s.addText([
-    { text:"18,700", options:{ fontSize:56, bold:true, color:C.wine, fontFace:FS } },
-    { text:"　円（税込）", options:{ fontSize:18, bold:true, color:C.wine, fontFace:FS } },
-  ], T({ x:0.5, y:1.25, w:6.2, h:0.95, valign:"bottom" }));
-  s.addText([
-    { text:"ノーリミッツ岡山 会員　", options:{ fontSize:14, bold:true, color:C.muted, fontFace:FS } },
-    { text:"13,200", options:{ fontSize:28, bold:true, color:C.wine, fontFace:FS } },
-    { text:"　円（税込）", options:{ fontSize:13, bold:true, color:C.wine, fontFace:FS } },
-  ], T({ x:0.5, y:2.18, w:6.2, h:0.45, valign:"middle" }));
-  ["2回ぶん","1回60分","完全1対1","オンライン"].forEach((t,i)=>{
-    const col = i % 2, row = Math.floor(i/2);
-    s.addShape(pres.ShapeType.roundRect, { x:0.5 + col*1.7, y:2.78 + row*0.68, w:1.55, h:0.56,
-      fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.28 });
-    s.addText(t, T({ x:0.5 + col*1.7, y:2.78 + row*0.68, w:1.55, h:0.56, fontSize:13,
-      bold:true, color:C.wine, align:"center", valign:"middle" }));
-  });
-  s.addShape(pres.ShapeType.roundRect, { x:0.5, y:4.15, w:5.9, h:0.82,
-    fill:{ color:C.deep }, line:{ color:C.deep }, rectRadius:0.07 });
-  s.addText("お申し込みは、QRのフォームから。", T({ x:0.8, y:4.15, w:5.3, h:0.82,
-    fontSize:17, bold:true, color:C.white, valign:"middle", fontFace:FS }));
-  s.addShape(pres.ShapeType.roundRect, { x:6.75, y:1.15, w:2.75, h:3.1,
-    fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.08 });
-  s.addImage({ path:"images/qr.png", x:7.2, y:1.45, w:1.85, h:1.85 });
-  s.addText("お申し込みフォーム", T({ x:6.75, y:3.4, w:2.75, h:0.32,
-    fontSize:13, bold:true, color:C.wine, align:"center" }));
-  s.addText("3分で終わります。\n事前の面談はありません", T({ x:6.75, y:3.72, w:2.75, h:0.5,
-    fontSize:11, color:C.soft, align:"center", lineSpacing:16 }));
-  s.addText("Zoomのチャットにも貼ります", T({ x:6.75, y:4.42, w:2.75, h:0.3,
-    fontSize:10, color:C.muted, align:"center" }));
 
   /* ============ おわりに（62–63） ============ */
   s = slide("おわりに");
