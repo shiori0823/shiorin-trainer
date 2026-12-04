@@ -71,22 +71,16 @@ sed -i 's|https://mosh.jp/services/[^"]*|新しいURL|g' index.html
 | 料金 | 記載なし → **一般18,700円／会員13,200円（税込）** |
 | CTA | 無料個別相談 → **直接申し込み。無料相談ははさまない** |
 
-## ★ 申し込みリンクが仮です
-
-HTMLの中に `★APPLY_URL★` が**4か所**あります。
+## 申し込みリンク（2026-12-04 差し替え済み）
 
 ```
-ヒーロー／08 料金・お申し込み／FINAL CTA／stickyバー
+https://forms.gle/UFiioc2R9Jgg8DSq8
 ```
 
-**申込フォームを作ったら、4か所まとめて差し替えてください。**
+**4か所**（ヒーロー／08 料金・お申し込み／FINAL CTA／stickyバー）。
 
-```
-sed -i 's|★APPLY_URL★|（新しいURL）|g' lp/index.html
-```
-
-既存の無料相談フォーム（`forms.gle/UFiioc2R9Jgg8DSq8`）を書き換えて使う場合は、
-**URLが変わらないので、そのまま入れられます。** → `form/apply-taikai2.md`
+既存の無料相談フォームを書き換えたもの。**URLは変わっていません。**
+→ `form/apply-taikai2.md`
 
 ## そのまま残した部分
 
