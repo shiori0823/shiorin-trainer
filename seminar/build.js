@@ -213,7 +213,7 @@ async function build() {
     T({ x:0.9, y:3.45, w:8.2, h:1.65, fontSize:20, bold:true, color:C.white,
       valign:"middle", lineSpacing:34, fontFace:FS }));
 
-  /* ============ しおりんのこと（6–13） ============ */
+  /* ============ しおりんのこと（6–9） ============ */
   s = slide("しおりんのこと", { bg:C.warm });
   title(s, "私もずっと「まだまだ」でした", { size:32 });
   ["競技歴11年以上","日本一","日本記録","世界大会"].forEach((t,i)=>{
@@ -227,36 +227,13 @@ async function build() {
     { y:3.1, h:1.8, size:19, ls:32 });
 
   s = slide("しおりんのこと");
-  title(s, "「1位じゃなきゃ意味がない」", { size:34 });
-  body(s, "1位になりたい。\nというより、「2位ではダメ」「結果を出せない私はダメ」に近かった。",
-    { y:1.95, h:1.2, size:19, ls:32 });
-  band(s, "競技の結果と、自分自身の価値を、\n私はかなり一緒にしていました。",
-    { y:3.5, h:1.4, size:21 });
-
-  s = slide("しおりんのこと");
-  title(s, "結果が出ても「まだまだ」", { size:34 });
-  body(s, "記録が出る。嬉しい。\nでも、すぐに始まる。", { y:1.9, h:0.9, size:19, ls:30 });
-  card(s, ["「次はもっと」", "「まだ足りない」", "「こんなんじゃダメ」"],
-    { y:2.95, w:9, size:19, gap:0.62, tint:C.rose, col:C.wine, bold:true });
-  s.addText("もっと強くなりたいはずなのに、そのために自分を否定していました。",
-    T({ x:0.5, y:4.85, w:8.2, h:0.45, fontSize:18, bold:true, color:C.wine }));
-
-  s = slide("しおりんのこと");
-  title(s, "2024年度のある試合", { size:34 });
-  body(s, "試合前から、「2位になる気がする」という感覚がありました。\n\nだから私は、",
-    { y:1.9, h:1.3, size:19, ls:32 });
+  title(s, "言葉で上書きしても、消えなかった", { size:32 });
+  body(s, "ある試合の前、「負ける気がする」という感覚がありました。\n\nだから私は、",
+    { y:1.85, h:1.25, size:19, ls:32 });
   card(s, ["「私は1位になる」", "「大丈夫」", "「できる、できる、できる」"],
-    { y:3.2, w:9, size:19, gap:0.6, tint:C.rose, col:C.wine, bold:true });
-  s.addText("と、必死に上書きしました。", T({ x:0.5, y:4.95, w:8.2, h:0.4,
-    fontSize:18, bold:true, color:C.wine }));
-
-  s = slide("しおりんのこと");
-  title(s, "でも、不安は消えなかった", { size:34 });
-  body(s, "ポジティブな言葉を入れても、\n心の中にある「2位になるかもしれない」は残ったまま。\n\n" +
-          "そして結果は、2位でした。",
-    { y:1.9, h:2.0, size:19, ls:32 });
-  band(s, "「思い込むだけで、本当にメンタルは変わるの？」",
-    { y:4.15, h:0.95, size:21 });
+    { y:3.1, w:9, size:19, gap:0.58, tint:C.rose, col:C.wine, bold:true });
+  s.addText("と、必死に上書きしました。それでも不安は残ったまま。結果は、2位でした。",
+    T({ x:0.5, y:4.82, w:9, h:0.45, fontSize:17, bold:true, color:C.wine }));
 
   s = slide("しおりんのこと");
   title(s, "大事なのは「消す」ことじゃなかった", { size:30 });
@@ -269,14 +246,6 @@ async function build() {
     { y:2.4, size:19, gap:0.68 });
   s.addText("ここから、考え方が変わりました。", T({ x:0.5, y:4.95, w:8.2, h:0.4,
     fontSize:18, bold:true, color:C.wine }));
-
-  s = slide("しおりんのこと");
-  title(s, "変わったのは、試合だけじゃない", { size:32 });
-  card(s, ["記録を狙う日。", "MAX重量に挑戦する日。", "何でもない普通の練習の日。"],
-    { y:1.9, w:9, size:19, gap:0.6, tint:C.rose, col:C.soft });
-  band(s, "全部が、楽しくなりました。", { y:3.72, h:0.76, size:22 });
-  s.addText("「結果が出る日」だけではなく、\n今日積み重ねたものを見られるようになったからです。",
-    T({ x:0.5, y:4.6, w:8.2, h:0.7, fontSize:16, color:C.soft, lineSpacing:26 }));
 
   s = slide("しおりんのこと");
   title(s, "同じ「もっと強くなりたい」でも違う", { size:30 });
