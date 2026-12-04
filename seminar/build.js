@@ -577,7 +577,7 @@ async function build() {
   band(s, "事実と解釈を分けるだけでも、次の行動は変わります。",
     { y:4.2, h:0.85, size:20 });
 
-  /* ============ メンタルトレーニングとは（44–47） ============ */
+  /* ============ メンタルトレーニングとは（41–44） ============ */
   s = slide("メンタルトレーニングとは");
   title(s, "今日やったことが、メンタルトレーニングです", { size:28 });
   s.addText("気合いを入れることではありません。", T({ x:0.5, y:1.75, w:9, h:0.4,
@@ -626,7 +626,7 @@ async function build() {
   s.addText("成功しても。失敗しても。\n自分への信頼を失わず、次の行動を選べる。",
     T({ x:0.5, y:4.15, w:9, h:1.0, fontSize:19, color:"F2E7E9", lineSpacing:30 }));
 
-  /* ============ おわりに（48–49） ============ */
+  /* ============ おわりに（45–46） ============ */
   s = slide("おわりに");
   title(s, "今日、最初の自分と比べてどうですか？", { size:29 });
   s.addShape(pres.ShapeType.roundRect, { x:0.5, y:1.9, w:9, h:1.5,
@@ -655,14 +655,14 @@ async function build() {
     T({ x:0.9, y:4.2, w:8.2, h:0.95, fontSize:22, bold:true, color:C.white,
       valign:"middle", fontFace:FS }));
 
-  /* ============ 特典（50–52） ============ */
-  s = slide("今日の続き");
-  title(s, "今日の続きは、一人でもできます", { size:32 });
-  body(s, "今日やったことは、今日だけで終わりません。\n" +
-          "持ち帰って続けられるように、2つのシートをお渡しします。",
+  /* ============ 2回目までに使うもの（47–49） ============ */
+  s = slide("2回目までに使うもの");
+  title(s, "ここからは、一人で進めます", { size:32 });
+  body(s, "2回目までのあいだ、書いておいてほしいものが2つあります。\n" +
+          "ここに書いたものが、2回目の材料になります。",
     { y:1.9, h:1.1, size:19, ls:32 });
-  [["特典 01","できたのかけら 見つけるワークシート"],
-   ["特典 02","「できた」を結果につなげるチェックシート"]].forEach(([tag,name],i)=>{
+  [["シート 01","できたのかけら 見つけるワークシート"],
+   ["シート 02","「できた」を結果につなげるチェックシート"]].forEach(([tag,name],i)=>{
     const y = 3.15 + i*0.92;
     s.addShape(pres.ShapeType.roundRect, { x:0.5, y, w:9, h:0.8,
       fill:{ color: i===0 ? C.wine : C.deep }, line:{ color: i===0 ? C.wine : C.deep }, rectRadius:0.07 });
@@ -672,8 +672,8 @@ async function build() {
       valign:"middle", fontFace:FS }));
   });
 
-  s = slide("今日の続き");
-  s.addText("特典 01", T({ x:0.5, y:0.8, w:3, h:0.4, fontSize:16, bold:true,
+  s = slide("2回目までに使うもの");
+  s.addText("シート 01", T({ x:0.5, y:0.8, w:3, h:0.4, fontSize:16, bold:true,
     charSpacing:2, color:C.bright }));
   title(s, ED.b1title, { y:1.1, size: ED.b1title.length > 18 ? 25 : 28 });
   s.addText("「できた」を見つけるための、振り返りワークシートです。",
@@ -687,12 +687,12 @@ async function build() {
   });
   s.addText("を振り返りながら、「自分はどうやって進んできたか」を見つけます。",
     T({ x:0.5, y:3.88, w:9, h:0.4, fontSize:17, color:C.soft }));
-  s.addText("このあとも、練習や試合の振り返りに繰り返し使えます。",
+  s.addText("毎日でなくて大丈夫です。書けた日だけで足ります。",
     T({ x:0.5, y:4.26, w:9, h:0.32, fontSize:14, color:C.muted }));
   band(s, "「できた」は、探せば増える。", { y:4.68, h:0.55, size:19 });
 
-  s = slide("今日の続き");
-  s.addText("特典 02", T({ x:0.5, y:0.8, w:3, h:0.4, fontSize:16, bold:true,
+  s = slide("2回目までに使うもの");
+  s.addText("シート 02", T({ x:0.5, y:0.8, w:3, h:0.4, fontSize:16, bold:true,
     charSpacing:2, color:C.bright }));
   title(s, ED.b2title, { y:1.1, size: ED.b2title.length > 18 ? 25 : 27 });
   s.addText("「できた」で終わらず、次の行動につなげるためのチェックシートです。",
@@ -705,18 +705,18 @@ async function build() {
     s.addText(t, T({ x:0.5 + col*3.05, y:2.4 + row*0.72, w:2.85, h:0.6, fontSize:15,
       bold:true, color:C.wine, align:"center", valign:"middle" }));
   });
-  s.addText("「私、ちゃんと進んでた」を「じゃあ次、こうしよう」に変えるための1枚です。",
+  s.addText("2回目は、この1枚をもとに深掘りして、セコンド指示書をつくります。",
     T({ x:0.5, y:3.95, w:9, h:0.4, fontSize:17, color:C.soft }));
   band(s, "振り返りを、次の一本へ。", { y:4.55, h:0.68, size:20 });
 
-  /* ============ 2回目に向けて（53–54） ============ */
+  /* ============ 2回目に向けて（50–51） ============ */
   s = slide("2回目に向けて");
   title(s, "2回目までに、やること", { size:32 });
-  s.addText("今日決めたことを、やって、記録するだけです。", T({ x:0.5, y:1.78, w:9, h:0.42,
+  s.addText("今日決めたことを、やって、さっきの2枚に記録するだけです。", T({ x:0.5, y:1.78, w:9, h:0.42,
     fontSize:18, color:C.soft }));
   [["1","やること3つを、やる"],
    ["2","やらないこと3つを、やらない"],
-   ["3","できたのかけらを書く（毎日でなくて大丈夫です）"]].forEach(([n,t],i)=>{
+   ["3","シート01・02に書く（毎日でなくて大丈夫です）"]].forEach(([n,t],i)=>{
     const y = 2.4 + i*0.72;
     s.addShape(pres.ShapeType.roundRect, { x:0.5, y, w:9, h:0.6,
       fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.07 });
@@ -745,7 +745,7 @@ async function build() {
   s.addText("「断る紙」ではなく「頼む紙」です。セコンドがいない方も作れます。",
     T({ x:0.5, y:4.62, w:8.6, h:0.35, fontSize:14, color:C.pink }));
 
-  /* ============ おわりに（62–63） ============ */
+  /* ============ おわりに（52–53） ============ */
   s = slide("おわりに");
   title(s, "今日のゴールは、もう達成しています", { size:31 });
   card(s, ["「私、ちゃんと進んでた」　に気づく。",
