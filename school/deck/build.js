@@ -18,11 +18,13 @@ let no = 0;
 function slide(phase, { dark = false, bg, numLeft = false } = {}) {
   no++;
   const s = pres.addSlide();
-  s.background = { color: bg || (dark ? C.deep : C.white) };
+  s.background = { color: bg || (dark ? C.warm : C.white) };
+  if (dark) s.addShape(pres.ShapeType.rect, { x:0, y:0, w:0.14, h:H,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
   if (phase) s.addText(phase, { isTextBox:true, x:0.5, y:0.26, w:8.4, h:0.3, margin:0,
-    fontFace:F, fontSize:12, bold:true, charSpacing:2, color: dark ? C.pink : C.wine });
+    fontFace:F, fontSize:12, bold:true, charSpacing:2, color:C.wine });
   s.addText(String(no), { isTextBox:true, x: numLeft ? 0.5 : W-1.1, y:H-0.34, w:0.6, h:0.28, margin:0,
-    align: numLeft ? "left" : "right", fontFace:F, fontSize:11, color: dark ? "8A6870" : C.muted });
+    align: numLeft ? "left" : "right", fontFace:F, fontSize:11, color:C.muted });
   return s;
 }
 const T = (o) => Object.assign({ isTextBox:true, fontFace:F, margin:0, color:C.ink }, o);
@@ -46,19 +48,19 @@ function card(s, items, { x=0.5, y=2.2, w=9, size=18, gap=0.62, tint=C.rose, col
 function bullets(s, items, { x=0.5, y=2.0, w=9, size=18, gap=0.5, color=C.soft, dark=false } = {}) {
   items.forEach((t, i) => {
     s.addText("・", T({ x, y: y + i*gap, w:0.32, h:0.44, fontSize:size,
-      color: dark ? C.pink : C.wine, valign:"middle", bold:true }));
+      color: C.wine, valign:"middle", bold:true }));
     s.addText(t, T({ x: x+0.3, y: y + i*gap, w: w-0.3, h:0.44, fontSize:size,
-      color: dark ? C.pale : color, valign:"middle" }));
+      color: color, valign:"middle" }));
   });
 }
 function numbered(s, items, { x=0.5, y=2.1, w=8.2, size=18, gap=0.62, dark=false } = {}) {
   items.forEach((t, i) => {
     s.addShape(pres.ShapeType.ellipse, { x, y: y + i*gap + 0.07, w:0.38, h:0.38,
-      fill:{ color: dark ? C.pink : C.wine }, line:{ color: dark ? C.pink : C.wine } });
+      fill:{ color: C.wine }, line:{ color: C.wine } });
     s.addText(String(i+1), T({ x, y: y + i*gap + 0.07, w:0.38, h:0.38, fontSize:14, bold:true,
-      color: dark ? C.deep : C.white, align:"center", valign:"middle" }));
+      color: C.white, align:"center", valign:"middle" }));
     s.addText(t, T({ x: x+0.58, y: y + i*gap, w, h:0.52, fontSize:size,
-      color: dark ? C.pale : C.soft, valign:"middle" }));
+      color: C.ink, valign:"middle" }));
   });
 }
 function band(s, text, { x=0.5, y=4.3, w=9, h=0.95, size=20, mincho=true, fill=C.deep, col=C.white } = {}) {
@@ -72,8 +74,8 @@ function flow(s, items, { x=2.1, y=1.9, w=5.8, size=19, boxH=0.62, gapH=0.34,
   items.forEach((t, i) => {
     const yy = y + i*(boxH+gapH);
     const isLast = last && i === items.length-1;
-    const fill = isLast ? (dark ? C.pink : C.wine) : (dark ? "6B1C28" : C.rose);
-    const col  = isLast ? (dark ? C.deep : C.white) : (dark ? C.pale : C.soft);
+    const fill = isLast ? C.wine : C.rose;
+    const col  = isLast ? C.white : C.ink;
     s.addShape(pres.ShapeType.roundRect, { x, y:yy, w, h:boxH,
       fill:{ color:fill }, line:{ color:fill }, rectRadius:0.07 });
     s.addText(t, T({ x:x+0.3, y:yy, w:w-0.6, h:boxH, fontSize:size, color:col,
@@ -85,8 +87,8 @@ function flow(s, items, { x=2.1, y=1.9, w=5.8, size=19, boxH=0.62, gapH=0.34,
 /* 2列の対比 */
 function twocol(s, lh, lItems, rh, rItems, { y=1.9, size=17, gap=0.52, rowH=0.46 } = {}) {
   const cols = [
-    { x:0.5, head:lh, items:lItems, tint:C.greyBg, headCol:C.grey,  txt:C.grey },
-    { x:5.1, head:rh, items:rItems, tint:C.rose,   headCol:C.wine,  txt:C.soft },
+    { x:0.5, head:lh, items:lItems, tint:C.greyBg, headCol:"6E6663", txt:C.ink },
+    { x:5.1, head:rh, items:rItems, tint:C.rose,   headCol:C.wine,   txt:C.ink },
   ];
   cols.forEach(c => {
     s.addShape(pres.ShapeType.roundRect, { x:c.x, y, w:4.4, h:0.52,
@@ -104,12 +106,12 @@ function twocol(s, lh, lItems, rh, rItems, { y=1.9, size=17, gap=0.52, rowH=0.46
 }
 /* 大きな問い（暗転） */
 function ask(text, { size=36, sub=null, phase=null } = {}) {
-  const s = slide(phase, { dark:true, numLeft:true });
-  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.045,
-    fill:{ color:C.pink }, line:{ color:C.pink } });
-  s.addText(text, T({ x:0.5, y:1.85, w:9, h:1.9, fontSize:size, bold:true, color:C.white,
+  const s = slide(phase, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  s.addText(text, T({ x:0.5, y:1.85, w:9, h:1.9, fontSize:size, bold:true, color:C.ink,
     fontFace:FS, lineSpacing:size*1.45, valign:"top" }));
-  if (sub) s.addText(sub, T({ x:0.5, y:3.85, w:9, h:1.1, fontSize:18, color:C.pale, lineSpacing:30 }));
+  if (sub) s.addText(sub, T({ x:0.5, y:3.85, w:9, h:1.1, fontSize:18, color:C.soft, lineSpacing:30 }));
   return s;
 }
 
@@ -130,7 +132,7 @@ async function build() {
     fill:{ color:C.wine }, line:{ color:C.wine } });
   s.addText("毎日の行動が、心の強さをつくる。",
     T({ x:0.7, y:3.62, w:8.6, h:0.45, fontSize:19, bold:true, color:C.soft }));
-  s.addText("佐藤 栞", T({ x:0.7, y:4.42, w:8.6, h:0.45, fontSize:17, color:C.muted }));
+  s.addText("佐藤 栞", T({ x:0.7, y:4.42, w:8.6, h:0.45, fontSize:17, color:C.soft }));
 
   /* ===== 02 つかみ ===== */
   s = ask("今日はクリスマス。\nなんでも手に入れられるとしたら、\n何をお願いしますか？", { size:30 });
@@ -169,11 +171,10 @@ async function build() {
     { y:3.9, h:1.2, size:19 });
 
   /* ===== 07 セーフガード ===== */
-  s = slide(P1, { dark:true, numLeft:true });
-  title(s, "苦しい時は、一人で抱え込まなくていい。", { y:1.5, size:32, color:C.white });
-  body(s, "我慢する必要はありません。", { y:2.75, size:20, color:C.pale });
-  band(s, "周りの信頼できる大人に、相談してくださいね。",
-    { y:3.6, h:1.0, size:22, fill:C.pink, col:C.deep });
+  s = slide(P1, { dark:true });
+  title(s, "苦しい時は、一人で抱え込まなくていい。", { y:1.5, size:32 });
+  body(s, "我慢する必要はありません。", { y:2.75, size:20, color:C.soft });
+  band(s, "周りの信頼できる大人に、相談してくださいね。", { y:3.6, h:1.0, size:22 });
 
   /* ===== 08 出会い ===== */
   s = slide(P1);
@@ -192,11 +193,11 @@ async function build() {
     { y:4.0, h:0.95, size:22 });
 
   /* ===== 10 章扉② ===== */
-  s = slide(P2, { dark:true, numLeft:true });
-  s.addText("②", T({ x:0.5, y:1.1, w:2, h:0.7, fontSize:30, bold:true, color:C.pink }));
-  title(s, "その目標は、\n自分たちにとって適切か？", { y:1.75, size:34, color:C.white });
+  s = slide(P2, { dark:true });
+  s.addText("②", T({ x:0.5, y:1.1, w:2, h:0.7, fontSize:30, bold:true, color:C.wine }));
+  title(s, "その目標は、\n自分たちにとって適切か？", { y:1.75, size:34 });
   band(s, "高い目標を掲げることが、強くなることではありません。",
-    { y:4.2, h:0.9, size:20, fill:C.pink, col:C.deep });
+    { y:4.2, h:0.9, size:20 });
 
   /* ===== 11 100kg ===== */
   s = slide(P2);
@@ -215,7 +216,7 @@ async function build() {
   card(s, ["今日も達成できなかった。",
            "明日も達成できなかった。",
            "練習を続けているのに、できない自分ばかりを見てしまう。"],
-       { y:2.55, gap:0.72, size:19, tint:C.greyBg, col:C.grey });
+       { y:2.55, gap:0.72, size:19, tint:C.greyBg, col:C.ink });
 
   /* ===== 14 高すぎると ===== */
   s = slide(P2);
@@ -259,9 +260,10 @@ async function build() {
               "高校生活をやり切ったと思いたい"], { y:2.05, size:19, gap:0.66 });
 
   /* ===== 18 目的は違っていい ===== */
-  s = slide(P3, { dark:true, numLeft:true });
-  title(s, "同じ目標を持っていても、\n目的まで同じである必要はない。",
-    { y:1.9, size:33, color:C.white });
+  s = slide(P3, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "同じ目標を持っていても、\n目的まで同じである必要はない。", { y:1.9, size:33 });
 
   /* ===== 19 納得 ===== */
   s = slide(P3);
@@ -405,15 +407,15 @@ async function build() {
        { y:2.35, gap:0.82, size:20, bold:true, col:C.ink });
   s.addText("※ 競技の結果には、技術指導・トレーニング・周囲のサポートなど、いくつもの要因が関わっています。\n" +
             "　 メンタルトレーニングだけで記録が伸びた、という話ではありません。",
-    T({ x:0.5, y:4.3, w:9, h:0.8, fontSize:13, color:C.muted, lineSpacing:21 }));
+    T({ x:0.5, y:4.3, w:9, h:0.8, fontSize:13, color:C.soft, lineSpacing:21 }));
 
   /* ===== 40 ことば ===== */
-  s = slide(P5, { dark:true, numLeft:true });
-  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.045,
-    fill:{ color:C.pink }, line:{ color:C.pink } });
-  title(s, "「この結果に0点を付けなかった\n　自分を褒めたい」", { y:1.9, size:32, color:C.white, x:0.5, w:9 });
+  s = slide(P5, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "「この結果に0点を付けなかった\n　自分を褒めたい」", { y:1.9, size:32, x:0.5, w:9 });
   s.addText("大会終了後の、選手の言葉です。",
-    T({ x:0.5, y:4.3, w:9, h:0.4, fontSize:16, color:C.pale }));
+    T({ x:0.5, y:4.3, w:9, h:0.4, fontSize:16, color:C.soft }));
 
   /* ===== 41 ミス ===== */
   s = slide(P5);
@@ -428,22 +430,22 @@ async function build() {
     { y:3.15, h:1.35, size:21, fill:C.wine });
 
   /* ===== 43 個人ワーク ===== */
-  s = slide(P6, { dark:true, numLeft:true });
+  s = slide(P6, { dark:true });
   s.addText("個人ワーク", T({ x:0.5, y:0.95, w:4, h:0.45, fontSize:20, bold:true,
-    color:C.pink, charSpacing:3 }));
-  title(s, "自分の目標を決めよう", { y:1.5, size:32, color:C.white });
+    color:C.wine, charSpacing:3 }));
+  title(s, "自分の目標を決めよう", { y:1.5, size:32 });
   [["目的","何のためにラグビーをする？"],
    ["最終目標","何を達成したい？"],
    ["数値目標","いつまでに、何を、どのくらい伸ばしたい？"],
    ["行動目標","そのために今日から何をする？"]].forEach(([k,v], i) => {
     const yy = 2.5 + i*0.66;
     s.addShape(pres.ShapeType.roundRect, { x:0.5, y:yy, w:1.9, h:0.56,
-      fill:{ color:C.pink }, line:{ color:C.pink }, rectRadius:0.06 });
+      fill:{ color:C.wine }, line:{ color:C.wine }, rectRadius:0.06 });
     s.addText(k, T({ x:0.5, y:yy, w:1.9, h:0.56, fontSize:15, bold:true,
-      color:C.deep, align:"center", valign:"middle" }));
+      color:C.white, align:"center", valign:"middle" }));
     s.addShape(pres.ShapeType.roundRect, { x:2.6, y:yy, w:6.9, h:0.56,
-      fill:{ color:"6B1C28" }, line:{ color:"6B1C28" }, rectRadius:0.06 });
-    s.addText(v, T({ x:2.9, y:yy, w:6.4, h:0.56, fontSize:17, color:C.pale, valign:"middle" }));
+      fill:{ color:C.rose }, line:{ color:C.rose }, rectRadius:0.06 });
+    s.addText(v, T({ x:2.9, y:yy, w:6.4, h:0.56, fontSize:17, color:C.ink, valign:"middle" }));
   });
 
   /* ===== 44 確認 ===== */
@@ -471,11 +473,11 @@ async function build() {
    ["チームワーク ④", "チームとして、何から始める？",
     "次の練習から、\n自分たちが協力して取り組める行動を考えよう。"]
   ].forEach(([tag, head, sub]) => {
-    const t = slide(P6, { dark:true, numLeft:true });
+    const t = slide(P6, { dark:true });
     t.addText(tag, T({ x:0.5, y:0.95, w:5, h:0.45, fontSize:19, bold:true,
-      color:C.pink, charSpacing:3 }));
-    title(t, head, { y:1.6, size:34, color:C.white });
-    t.addText(sub, T({ x:0.5, y:3.3, w:9, h:1.3, fontSize:19, color:C.pale, lineSpacing:32 }));
+      color:C.wine, charSpacing:3 }));
+    title(t, head, { y:1.6, size:34 });
+    t.addText(sub, T({ x:0.5, y:3.3, w:9, h:1.3, fontSize:19, color:C.soft, lineSpacing:32 }));
   });
 
   /* ===== 50 今日から ===== */
@@ -494,14 +496,14 @@ async function build() {
     color:C.muted, align:"right" }));
 
   /* ===== 52 結び ===== */
-  s = slide(null, { dark:true, numLeft:true });
+  s = slide(null, { dark:true });
   s.addShape(pres.ShapeType.rect, { x:0.7, y:1.2, w:1.1, h:0.05,
-    fill:{ color:C.pink }, line:{ color:C.pink } });
-  title(s, "本番で自分を信じるために", { x:0.7, y:1.6, w:8.6, size:36, color:C.white });
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "本番で自分を信じるために", { x:0.7, y:1.6, w:8.6, size:36 });
   s.addText("今日、自分が何を考え、\n何を決め、\nどう行動するか。",
-    T({ x:0.7, y:2.85, w:8.6, h:1.3, fontSize:20, color:C.pale, lineSpacing:34 }));
+    T({ x:0.7, y:2.85, w:8.6, h:1.3, fontSize:20, color:C.soft, lineSpacing:34 }));
   band(s, "その一つひとつが、メンタルトレーニングです。",
-    { x:0.7, y:4.35, w:8.6, h:0.85, size:21, fill:C.pink, col:C.deep });
+    { x:0.7, y:4.35, w:8.6, h:0.85, size:21 });
 
   await pres.writeFile({ fileName: "school/deck/mental-highschool.pptx" });
   console.log("slides:", no);

@@ -13,6 +13,17 @@ NODE_PATH=/home/user/shiorin-trainer/seminar/node_modules node school/deck/build
 
 `seminar/node_modules` を借りています。無ければ `cd seminar && npm install pptxgenjs`。
 
+## ★ 読みやすさの方針（2026-12-19）
+
+```
+濃いワインを地にするのをやめた。全ページ、明るい地に濃い文字。
+濃いワインを使うのは「帯」の中だけ。白抜き文字で、いちばん言いたい一言にだけ使う。
+区切りのページは、生成り地（F5F1F0）＋左端にワインの縦線。
+金・ピンクの文字は使わない。
+```
+
+**投影するとコントラストが落ちます。** 文字色を背景に近づけない。
+
 ## 章立て（左上に出ます）
 
 | 枚 | 章 |
