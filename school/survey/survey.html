@@ -1,0 +1,89 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>アンケート</title>
+<style>
+@page{ size:A4 portrait; margin:13mm 14mm; }
+:root{ --wine:#7A1524; --ink:#141416; --soft:#3B3634; --mute:#6B6360;
+       --rose:#FAF3F4; --line:#C9BFBF; --warm:#F5F1F0; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:"IPAPGothic","IPAGothic",sans-serif;
+      color:var(--ink); font-size:10.5pt; line-height:1.5; }
+.head{ border-bottom:2px solid var(--wine); padding-bottom:4mm; margin-bottom:4mm; }
+h1{ font-size:15pt; margin:0; }
+.sub{ font-size:9.5pt; color:var(--mute); margin-top:1.5mm; }
+.meta{ margin-top:3.5mm; display:flex; gap:8mm; font-size:9.5pt; color:var(--soft); }
+.meta span{ border-bottom:1px solid var(--line); padding-bottom:1.5mm; }
+.meta .g{ width:42mm; } .meta .n{ flex:1; }
+
+.q{ margin-top:5mm; }
+.qh{ font-size:11.5pt; font-weight:700; }
+.qn{ font-size:9pt; color:var(--mute); margin-top:.8mm; }
+.lines div{ border-bottom:1px solid var(--line); height:9.5mm; }
+.lines{ margin-top:2mm; }
+
+.opts{ margin-top:2.5mm; display:flex; gap:4mm; }
+.opts span{ flex:1; border:1px solid var(--line); border-radius:2mm;
+            padding:2.5mm 3mm; font-size:10pt; text-align:center; background:var(--warm); }
+.opts.v{ display:block; }
+.opts.v span{ display:block; margin-bottom:2mm; text-align:left; }
+.opts b{ display:inline-block; width:4mm; height:4mm; border:1.5px solid var(--wine);
+         margin-right:2.5mm; vertical-align:-0.5mm; }
+
+.thanks{ background:var(--wine); color:#fff; padding:3.5mm 4mm; border-radius:2mm;
+         margin-top:5mm; font-size:10pt; font-weight:700; }
+.thanks small{ display:block; font-weight:400; font-size:9pt; margin-top:1.5mm; opacity:.92; }
+</style></head><body>
+
+<div class="head">
+  <h1>今日のアンケート</h1>
+  <div class="sub">本番で自分を信じられる選手になるために　／　佐藤 栞</div>
+  <div class="meta"><span class="g">学年</span><span class="n">名前（書きたい人だけで大丈夫です）</span></div>
+</div>
+
+<div class="q">
+  <div class="qh">1　今日の内容は、これからの部活に役立ちそうですか？</div>
+  <div class="opts">
+    <span><b></b>役立ちそう</span>
+    <span><b></b>どちらでもない</span>
+    <span><b></b>役立たなそう</span>
+  </div>
+</div>
+
+<div class="q">
+  <div class="qh">2　自分の目標を、どこまで書けましたか？</div>
+  <div class="opts">
+    <span><b></b>行動目標まで書けた</span>
+    <span><b></b>途中まで書けた</span>
+    <span><b></b>書けなかった</span>
+  </div>
+</div>
+
+<div class="q">
+  <div class="qh">3　今日いちばん心に残ったことを、1つ書いてください。</div>
+  <div class="lines"><div></div><div></div></div>
+</div>
+
+<div class="q">
+  <div class="qh">4　明日からやってみようと思ったことを、1つ書いてください。</div>
+  <div class="qn">さっき書いた行動目標と同じで大丈夫です。</div>
+  <div class="lines"><div></div><div></div></div>
+</div>
+
+<div class="q">
+  <div class="qh">5　今日の前と後で、何か変わったことはありますか？</div>
+  <div class="qn">なければ「なし」で大丈夫です。</div>
+  <div class="lines"><div></div><div></div></div>
+</div>
+
+<div class="q">
+  <div class="qh">6　書いてくれた感想を、今後の案内に使わせていただいてもよいですか？</div>
+  <div class="qn">名前は出しません。「高校生」とだけ書きます。</div>
+  <div class="opts v">
+    <span><b></b>使ってよい</span>
+    <span><b></b>学校名も入れてよい</span>
+    <span><b></b>使わないでほしい</span>
+  </div>
+</div>
+
+<div class="thanks">今日はありがとうございました。
+<small>書いたワークシートは、持ち帰ってください。試合の前に、もう一度見てみてください。</small></div>
+
+</body></html>
