@@ -85,10 +85,13 @@ function flow(s, items, { x=2.1, y=1.9, w=5.8, size=19, boxH=0.62, gapH=0.34,
   });
 }
 /* 2列の対比 */
-function twocol(s, lh, lItems, rh, rItems, { y=1.9, size=17, gap=0.52, rowH=0.46 } = {}) {
+function twocol(s, lh, lItems, rh, rItems, { y=1.9, size=17, gap=0.52, rowH=0.46, flip=false } = {}) {
+  const A = { tint:C.greyBg, headCol:"6E6663" };
+  const B = { tint:C.rose,   headCol:C.wine };
+  const L = flip ? B : A, R = flip ? A : B;
   const cols = [
-    { x:0.5, head:lh, items:lItems, tint:C.greyBg, headCol:"6E6663", txt:C.ink },
-    { x:5.1, head:rh, items:rItems, tint:C.rose,   headCol:C.wine,   txt:C.ink },
+    { x:0.5, head:lh, items:lItems, tint:L.tint, headCol:L.headCol, txt:C.ink },
+    { x:5.1, head:rh, items:rItems, tint:R.tint, headCol:R.headCol, txt:C.ink },
   ];
   cols.forEach(c => {
     s.addShape(pres.ShapeType.roundRect, { x:c.x, y, w:4.4, h:0.52,
@@ -115,17 +118,18 @@ function ask(text, { size=36, sub=null, phase=null } = {}) {
   return s;
 }
 
-const P1 = "① メンタルは鍛えられるのか？";
-const P2 = "② その目標は自分たちにとって適切か？";
-const P3 = "③ 何のために、その目標を達成したいのか？";
-const P4 = "④ 目標を毎日の行動に変える";
+
+const P1 = "① メンタルは、鍛えられる";
+const P2 = "② 何のために、やるのか";
+const P3 = "③ 目標のつくり方";
+const P4 = "④ 目標を3種類に分ける";
 const P5 = "⑤ 自分との信頼関係を築く";
-const P6 = "⑥ 今日から何をするか？";
+const P6 = "⑥ 今日から何をするか";
 
 async function build() {
   let s;
 
-  /* ===== 01 表紙 ===== */
+  /* ============ 表紙・つかみ ============ */
   s = slide(null, { bg:C.warm });
   title(s, "本番で自分を信じられる\n選手になるために", { x:0.7, y:1.25, w:8.6, size:40 });
   s.addShape(pres.ShapeType.rect, { x:0.7, y:3.36, w:1.3, h:0.045,
@@ -134,248 +138,253 @@ async function build() {
     T({ x:0.7, y:3.62, w:8.6, h:0.45, fontSize:19, bold:true, color:C.soft }));
   s.addText("佐藤 栞", T({ x:0.7, y:4.42, w:8.6, h:0.45, fontSize:17, color:C.soft }));
 
-  /* ===== 02 つかみ ===== */
-  s = ask("今日はクリスマス。\nなんでも手に入れられるとしたら、\n何をお願いしますか？", { size:30 });
+  ask("今日はクリスマス。\nなんでも手に入れられるとしたら、\n何が欲しいですか？", { size:30 });
 
-  /* ===== 03 ゴール ===== */
-  s = slide("はじめに");
+  /* ============ ① 私の話 ============ */
+  s = slide(P1);
+  title(s, "佐藤 栞", { size:40, y:1.5 });
+  s.addText("さとう しおり", T({ x:0.5, y:1.15, w:9, h:0.35, fontSize:14, color:C.soft }));
+  body(s, "ノーリミッツ岡山で、トレーナーをしています。", { y:2.75, size:20, color:C.ink });
+
+  s = slide(P1);
+  title(s, "競技実績", { size:30 });
+  card(s, ["2018年度　57kg級　日本一",
+           "2023年度　52kg級　日本一",
+           "2024年度　スクワット 日本記録 142.5kg"],
+       { y:2.0, gap:0.84, size:21, bold:true, col:C.ink });
+
+  s = slide(P1);
+  title(s, "こんなに記録を取っているんだから、\nさぞメンタルが強くて、\nプレッシャーに強いんでしょ？", { size:30, h:2.4 });
+  body(s, "そう思うかもしれません。", { y:3.9, size:19, color:C.soft });
+
+  s = slide(P1);
+  title(s, "中学・高校は、陸上部でした。", { size:32 });
+  body(s, "3年生が引退すると、部長に選ばれました。", { y:2.25, size:21, color:C.ink });
+
+  s = slide(P1);
+  title(s, "その日から。", { size:34 });
+  band(s, "責任感とプレッシャーにより、\n毎日、毎食、吐き続けました。",
+    { y:2.5, h:1.5, size:25 });
+
+  s = slide(P1, { dark:true });
+  title(s, "もし今、皆さんが同じ状況であるなら。", { y:1.5, size:30 });
+  body(s, "信頼できる大人、\n自分の苦しさを理解してくれる大人に、", { y:2.5, size:20, color:C.soft, ls:34 });
+  band(s, "相談してくださいね。", { y:3.9, h:0.95, size:24 });
+
+  s = slide(P1);
+  title(s, "そんなプレッシャーに負けていた私が、\n大人になって、\nパワーリフティングに出会いました。", { size:28, h:2.4 });
+
+  s = slide(P1);
+  title(s, "そこで、繰り返したこと。", { size:30, y:0.7 });
+  flow(s, ["自分で決める", "行動する", "改善する", "また、挑戦する"],
+       { y:1.72, boxH:0.62, gapH:0.3, size:20, x:2.6, w:4.8 });
+
+  s = slide(P1);
+  title(s, "世界大会まで、\nとても楽しいと思えるようになりました。", { size:30, h:1.8 });
+  band(s, "プレッシャーを、楽しいと思えるメンタルを手に入れた。",
+    { y:3.3, h:0.95, size:21 });
+
+  s = slide(P1);
+  title(s, "これは、特別なことではありません。", { size:32 });
+  card(s, ["皆さんにも、できます。", "私も、今でも続けています。"],
+       { y:2.25, gap:0.86, size:21, bold:true, col:C.ink });
+
+  s = slide(P1, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "トレーニングで、\nメンタルは鍛えることができる。", { y:1.9, size:34 });
+  band(s, "その方法を今日は、包み隠さず、すべてお伝えします。",
+    { y:4.0, h:0.95, size:21 });
+
+  /* ============ 今日のゴール ============ */
+  s = slide("今日のゴール");
   title(s, "今日のゴール", { size:32 });
-  band(s, "自分たちが本当に達成したいと思う目標を見つけ、\nそのための行動が開始できる。",
+  band(s, "自分が本当に達成したいと思う目標を見つけ、\n行動を開始できる。",
     { y:2.45, h:1.7, size:25 });
 
-  /* ===== 04 内容 ===== */
-  s = slide("はじめに");
-  title(s, "今日の内容", { size:30, y:0.7 });
-  numbered(s, ["メンタルは鍛えられるのか？",
-               "その目標は自分たちにとって適切か？",
-               "何のために、その目標を達成したいのか？",
-               "目標を毎日の行動に変える",
-               "自分との信頼関係を築く",
-               "今日から何をするか？"], { y:1.68, size:18, gap:0.6 });
+  /* ============ ② 何のために ============ */
+  s = slide(P2);
+  title(s, "ラグビーで達成したい目標は、何でしょう？", { size:28 });
+  card(s, ["花園出場？", "〇〇高校に勝つ？"],
+       { y:2.3, gap:0.9, size:24, bold:true, col:C.ink });
 
-  /* ===== 05 約束 ===== */
-  s = slide("はじめに");
-  title(s, "はじめに、2つだけ。", { size:30 });
-  card(s, ["人と違う意見でも大丈夫。正解を答える必要はありません。",
-           "話したくないことは、話さなくても大丈夫です。"],
-       { y:2.15, gap:1.05, size:20, bold:true, col:C.ink });
+  s = slide(P2);
+  title(s, "それって、何のためですか？", { size:34 });
+  card(s, ["充実した学校生活を送りたい", "自信をつけたい", "モテたい"],
+       { y:2.1, gap:0.76, size:21, bold:true, col:C.ink });
 
-  /* ===== 06 自己開示 ===== */
-  s = slide(P1);
-  title(s, "私は元々、メンタルが激弱でした。", { size:30 });
-  body(s, "中学・高校の陸上部で、部長を経験しました。", { y:1.8, h:0.4, size:17, color:C.muted });
-  card(s, ["部長だから、頑張らなければいけない。",
-           "部長だから、みんなをまとめなければいけない。"],
-       { y:2.32, gap:0.72, size:18 });
-  band(s, "プレッシャーに押しつぶされ、\n毎日、毎食吐いてしまうほど苦しんでいました。",
-    { y:3.9, h:1.2, size:19 });
-
-  /* ===== 07 セーフガード ===== */
-  s = slide(P1, { dark:true });
-  title(s, "苦しい時は、一人で抱え込まなくていい。", { y:1.5, size:32 });
-  body(s, "我慢する必要はありません。", { y:2.75, size:20, color:C.soft });
-  band(s, "周りの信頼できる大人に、相談してくださいね。", { y:3.6, h:1.0, size:22 });
-
-  /* ===== 08 出会い ===== */
-  s = slide(P1);
-  title(s, "パワーリフティングとの出会い", { size:30, y:0.72 });
-  flow(s, ["自分で目標を決める。",
-           "毎日のトレーニングを積み重ねる。",
-           "少しずつ、自分を信じられるようになった。"],
-       { y:1.82, boxH:0.78, gapH:0.36, size:19, x:1.5, w:7.0, last:true });
-
-  /* ===== 09 いま ===== */
-  s = slide(P1);
-  title(s, "今はプレッシャーも、楽しいと思える。", { size:30 });
-  card(s, ["2018年　全日本選手権 優勝", "2023年　全日本選手権 優勝"],
-       { y:2.1, gap:0.78, size:20, bold:true, col:C.ink });
-  band(s, "生まれつきメンタルが強かったわけでは、ありません。",
-    { y:4.0, h:0.95, size:22 });
-
-  /* ===== 10 章扉② ===== */
   s = slide(P2, { dark:true });
-  s.addText("②", T({ x:0.5, y:1.1, w:2, h:0.7, fontSize:30, bold:true, color:C.wine }));
-  title(s, "その目標は、\n自分たちにとって適切か？", { y:1.75, size:34 });
-  band(s, "高い目標を掲げることが、強くなることではありません。",
-    { y:4.2, h:0.9, size:20 });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "目的のために、目標はある。", { y:1.9, size:36 });
+  band(s, "目標は一つでも、目的はそれぞれ違っていい。",
+    { y:3.5, h:0.95, size:23 });
 
-  /* ===== 11 100kg ===== */
   s = slide(P2);
-  title(s, "明日、100kgを挙げることを\n目標にしたら？", { size:30, h:1.6 });
-  twocol(s, "現在のベンチプレス", ["50kg"], "目指している重量", ["100kg"],
-         { y:2.5, size:26, rowH:0.9 });
+  title(s, "目的を考えるための、3つのワーク。", { size:30, y:0.72 });
+  numbered(s, ["どんなきっかけで、ラグビーを始めましたか？",
+               "どんな時に、楽しいと思いますか？",
+               "高校の部活動を引退する時、どんな姿でいたいですか？"],
+           { y:1.9, size:18, gap:0.8 });
+  band(s, "かっこいい答えでなくていい。まだ分からなくてもいい。",
+    { y:4.4, h:0.85, size:20 });
 
-  /* ===== 12 成長 ===== */
+  ask("1　どんなきっかけで、\n　　ラグビーを始めましたか？",
+      { size:34, phase:P2, sub:"立派な理由でなくて大丈夫。友達に誘われたから、でもいい。" });
+  ask("2　どんな時に、\n　　楽しいと思いますか？",
+      { size:34, phase:P2, sub:"「試合」ではなく、いつの、どの場面か。そこまで書いてみる。" });
+  ask("3　高校の部活動を引退する時、\n　　どんな姿でいたいですか？",
+      { size:31, phase:P2, sub:"勝つこと以外も書いていい。まだ分からなければ「分からない」と書く。" });
+
   s = slide(P2);
-  title(s, "これって、成長していますよね？", { size:32 });
-  flow(s, ["50kg", "55kg", "60kg"], { y:2.0, boxH:0.72, gapH:0.3, size:24, x:3.1, w:3.8, last:true });
+  title(s, "この3つの答えから、\n何のためにラグビーをするのかを\n考えてみましょう。", { size:30, h:2.4 });
+  band(s, "それが、あなたの目的です。", { y:4.1, h:0.95, size:23 });
 
-  /* ===== 13 評価 ===== */
-  s = slide(P2);
-  title(s, "100kgという目標だけで、\n自分を評価したら？", { size:30, h:1.6 });
-  card(s, ["今日も達成できなかった。",
-           "明日も達成できなかった。",
-           "練習を続けているのに、できない自分ばかりを見てしまう。"],
-       { y:2.55, gap:0.72, size:19, tint:C.greyBg, col:C.ink });
-
-  /* ===== 14 高すぎると ===== */
-  s = slide(P2);
-  title(s, "目標が高すぎると、\nなかなか達成できない。", { size:32, h:1.7 });
-  band(s, "目標を達成できないということは、\n成長していないと感じてしまう。",
-    { y:3.0, h:1.4, size:22 });
-
-  /* ===== 15 階段 ===== */
-  s = slide(P2);
-  title(s, "目標までの階段をつくろう。", { size:34 });
-  body(s, "目標を下げるのではなく、\n目標に向かうための階段をつくる。",
-    { y:2.2, size:22, color:C.ink, ls:40, bold:true });
-  [0,1,2,3].forEach(i => {
-    s.addShape(pres.ShapeType.rect, { x:5.9+i*0.62, y:4.55-i*0.34, w:0.56, h:0.3+i*0.34,
-      fill:{ color: i===3 ? C.wine : C.pale }, line:{ color: i===3 ? C.wine : C.pale } });
-  });
-
-  /* ===== 16 目的と目標 ===== */
+  /* ============ ③ 目標のつくり方 ============ */
   s = slide(P3);
-  title(s, "目的と目標の違いは？", { size:32 });
-  [["目的", "何のために？", "仲間と勝つ喜びを\n味わいたい", C.grey, C.greyBg, C.soft],
-   ["目標", "何を達成する？", "花園出場",            C.wine,  C.rose,   C.ink ]]
-  .forEach(([k, q, v, head, tint, txt], i) => {
-    const x = 0.5 + i*4.6;
-    s.addShape(pres.ShapeType.roundRect, { x, y:2.05, w:4.4, h:0.56,
-      fill:{ color:head }, line:{ color:head }, rectRadius:0.06 });
-    s.addText(k + "　" + q, T({ x:x+0.28, y:2.05, w:3.84, h:0.56, fontSize:15, bold:true,
-      color:C.white, valign:"middle" }));
-    s.addShape(pres.ShapeType.roundRect, { x, y:2.72, w:4.4, h:1.5,
-      fill:{ color:tint }, line:{ color:tint }, rectRadius:0.06 });
-    s.addText(v, T({ x:x+0.28, y:2.72, w:3.84, h:1.5, fontSize:21, bold:true,
-      color:txt, align:"center", valign:"middle", lineSpacing:32 }));
-  });
+  title(s, "その目的を達成するために、\nどんな目標が考えられるか。", { size:32, h:1.8 });
 
-  /* ===== 17 なぜ花園 ===== */
-  s = slide(P3);
-  title(s, "なぜ、花園に出場したいのか？", { size:30 });
-  bullets(s, ["仲間と勝つ喜びを味わいたい",
-              "自分がどこまで成長できるのか挑戦したい",
-              "お世話になった人に恩返しをしたい",
-              "高校生活をやり切ったと思いたい"], { y:2.05, size:19, gap:0.66 });
-
-  /* ===== 18 目的は違っていい ===== */
   s = slide(P3, { dark:true });
   s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
     fill:{ color:C.wine }, line:{ color:C.wine } });
-  title(s, "同じ目標を持っていても、\n目的まで同じである必要はない。", { y:1.9, size:33 });
+  title(s, "ここで高すぎる目標を掲げると、\n自信を奪われてしまう。", { y:1.9, size:34 });
 
-  /* ===== 19 納得 ===== */
   s = slide(P3);
-  title(s, "その目標は、\n自分も目指したいと思っていますか？", { size:29, h:1.7 });
-  band(s, "誰かから提案された目標でも、\n自分自身が納得して目指すことが大切。",
-    { y:3.1, h:1.35, size:21 });
+  title(s, "ベンチプレスが50kgの人。\n明日、100kgを挙げるという目標。", { size:29, h:1.7 });
+  twocol(s, "今", ["50kg"], "明日の目標", ["100kg"], { y:2.75, size:26, rowH:0.95 });
+  s.addText("これってどう？　できそうですか？",
+    T({ x:0.5, y:4.5, w:9, h:0.45, fontSize:20, bold:true, color:C.wine }));
 
-  /* ===== 20–22 問い ===== */
-  ask("なぜ、ラグビーを始めたのか？", { size:38, phase:P3 });
-  ask("ラグビーをしていて、\nどんな時に楽しいと感じるのか？", { size:32, phase:P3 });
-  ask("引退する時、\nどんな自分になっていたら嬉しい？",
-      { size:32, phase:P3,
-        sub:"どんな経験ができたら、「ラグビーをやっていてよかった」と思えるだろう？" });
-
-  /* ===== 23 本音 ===== */
   s = slide(P3);
-  title(s, "自分の本当の気持ちを知ろう。", { size:32 });
-  card(s, ["かっこいい答えを書く必要はない。",
-           "まだ分からなくてもいい。",
-           "自分が大切にしたいことを考えよう。"],
-       { y:2.25, gap:0.78, size:20, bold:true, col:C.ink });
+  title(s, "明日は55kg。来週は60kg。", { size:34 });
+  flow(s, ["50kg", "55kg", "60kg"], { y:1.95, boxH:0.68, gapH:0.26, size:23, x:3.1, w:3.8, last:true });
+  band(s, "成長は、していますよね。", { y:4.35, h:0.85, size:22 });
 
-  /* ===== 24 何が必要 ===== */
-  s = slide(P4);
-  title(s, "花園に出場するためには、何が必要？", { size:29 });
-  bullets(s, ["筋力", "パスやタックルの技術", "走力", "チームの連携"],
-          { y:2.1, size:20, gap:0.68 });
+  s = slide(P3);
+  title(s, "けど、100kgには全然届きません。", { size:32 });
+  card(s, ["ずっと、ずーっと、目標が達成できない。",
+           "ああ、自分ってダメだ。",
+           "自信を失ってしまう。"],
+       { y:2.3, gap:0.78, size:20, tint:C.greyBg, col:C.ink });
 
-  /* ===== 25 数値目標 ===== */
-  s = slide(P4);
-  title(s, "数値目標をつくる", { size:32 });
-  body(s, "何を、いつまでに、どのくらい伸ばしたいのか？", { y:1.85, h:0.4, size:18 });
-  body(s, "例えば、同じ条件でのパス練習で。", { y:2.4, h:0.35, size:16, color:C.muted });
-  flow(s, ["現在　10回中5回成功", "目標　10回中8回成功"],
-       { y:2.9, boxH:0.72, gapH:0.3, size:20, x:2.6, w:4.8, last:true });
+  s = slide(P3);
+  title(s, "じゃあ、どうするか。", { size:34 });
+  band(s, "一番達成したい目標の前に、どんな目標があるのか。\n時期と一緒に、設定しましょう。",
+    { y:2.4, h:1.6, size:23 });
 
-  /* ===== 26 行動目標 ===== */
-  s = slide(P4);
-  title(s, "行動目標をつくる", { size:32 });
-  body(s, "数値目標を達成するために、何をするのか？", { y:1.85, h:0.4, size:18 });
-  bullets(s, ["毎回の練習で意識するポイントを一つ決める",
-              "練習後に振り返る",
-              "分からないことは指導者に質問する"], { y:2.6, size:19, gap:0.62 });
-
-  /* ===== 27 つながり ===== */
-  s = slide(P4);
-  title(s, "目標を、今日からできる行動に変える。", { size:28, y:0.68 });
-  [["目的","仲間と勝つ喜びを味わいたい"],
-   ["最終目標","花園出場"],
-   ["数値目標","パス練習 10回中8回成功"],
-   ["行動目標","練習で意識するポイントを一つ決める"]].forEach(([k,v], i) => {
-    const yy = 1.72 + i*0.88;
+  s = slide(P3);
+  title(s, "例えば、花園出場が最終目標だとしたら。", { size:28, y:0.72 });
+  [["今　　　　", "いまの自分"], ["3月まで　", "ここまで上げる"],
+   ["夏まで　　", "ここまで上げる"], ["花園予選　", "花園出場（最終目標）"]].forEach(([k,v], i) => {
+    const yy = 1.82 + i*0.74;
     const lastRow = i === 3;
-    s.addShape(pres.ShapeType.roundRect, { x:0.5, y:yy, w:1.8, h:0.62,
+    s.addShape(pres.ShapeType.roundRect, { x:0.5+i*0.3, y:yy, w:1.7, h:0.6,
       fill:{ color: lastRow ? C.wine : C.pale }, line:{ color: lastRow ? C.wine : C.pale }, rectRadius:0.06 });
-    s.addText(k, T({ x:0.5, y:yy, w:1.8, h:0.62, fontSize:15, bold:true,
+    s.addText(k, T({ x:0.5+i*0.3, y:yy, w:1.7, h:0.6, fontSize:14, bold:true,
       color: lastRow ? C.white : C.wine, align:"center", valign:"middle" }));
-    s.addText(v, T({ x:2.5, y:yy, w:7, h:0.62, fontSize:19,
-      color: lastRow ? C.ink : C.soft, bold:lastRow, valign:"middle" }));
-    if (i < 3) s.addText("↓", T({ x:0.5, y:yy+0.62, w:1.8, h:0.26, fontSize:14,
-      color:C.wine, align:"center", valign:"middle", bold:true }));
+    s.addShape(pres.ShapeType.roundRect, { x:2.4+i*0.3, y:yy, w:7.1-i*0.3, h:0.6,
+      fill:{ color: lastRow ? C.rose : C.warm }, line:{ color:C.line }, rectRadius:0.06 });
+    s.addText(v, T({ x:2.7+i*0.3, y:yy, w:6.5-i*0.3, h:0.6, fontSize:17,
+      color:C.ink, bold:lastRow, valign:"middle" }));
   });
+  s.addText("※ いつまでに、を必ず入れる。",
+    T({ x:0.5, y:4.9, w:9, h:0.4, fontSize:15, color:C.soft }));
 
-  /* ===== 28 決められないこと ===== */
-  s = slide(P4);
-  title(s, "自分だけでは決められないことがある。", { size:29 });
-  bullets(s, ["試合の勝敗", "相手の実力", "チームの人数", "周囲からの評価"],
-          { y:1.95, size:19, gap:0.58 });
-  band(s, "自分たちが頑張っていても、相手も頑張っている。",
-    { y:4.35, h:0.85, size:20 });
+  /* ============ ④ 目標を3種類に分ける ============ */
+  s = slide(P4, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "目標が決まったら、\n3種類に分けて考えます。", { y:1.9, size:34 });
+  numbered(s, ["結果目標", "数値目標", "行動目標"], { y:3.4, size:19, gap:0.56 });
 
-  /* ===== 29 選べること ===== */
   s = slide(P4);
-  title(s, "自分で選べることは何だろう？", { size:32 });
-  bullets(s, ["練習前の準備", "練習中に意識すること", "仲間への声かけ", "日々の振り返り"],
-          { y:2.1, size:20, gap:0.66 });
+  title(s, "今設定しているのは、\nおそらく「結果目標」です。", { size:32, h:1.8 });
+  bullets(s, ["試合会場", "相手の強さ", "試合の勝敗"], { y:3.0, size:19, gap:0.54 });
+  band(s, "自分では、コントロールすることができない。", { y:4.6, h:0.8, size:20 });
 
-  /* ===== 30 相談していい ===== */
   s = slide(P4);
-  title(s, "自分一人では解決できないことは、\n相談していい。", { size:30, h:1.7 });
-  band(s, "仲間や指導者と一緒に考えることも、\n自分で選べる行動の一つ。",
-    { y:3.1, h:1.35, size:21 });
+  title(s, "結果目標だけでは、\n前向きに取り組むことができません。", { size:29, h:1.8 });
+  card(s, ["結果のことばかり考えると、試合中、とても不安になる。",
+           "集中できない原因になる。"],
+       { y:3.0, gap:0.82, size:19, tint:C.greyBg, col:C.ink });
 
-  /* ===== 31 対比 ===== */
   s = slide(P4);
-  title(s, "今の自分たちにも、できることは？", { size:29, y:0.72 });
-  twocol(s, "自分だけでは決められないこと", ["試合の勝敗","相手の実力","チームの人数","周囲からの評価"],
+  title(s, "自分でコントロールできることは？", { size:30, y:0.72 });
+  twocol(s, "コントロールできないこと", ["試合の勝敗","相手の実力","試合会場","周囲からの評価"],
             "自分で選べること", ["練習への準備","練習中に意識すること","仲間への声かけ","日々の振り返り"],
          { y:1.78, size:16, gap:0.5, rowH:0.44 });
   band(s, "結果を変えたいからこそ、自分で選べる行動に目を向ける。",
     { y:4.5, h:0.78, size:19 });
 
-  /* ===== 32 問い ===== */
-  ask("皆さんには、\n信頼している人がいますか？", { size:34, phase:P5 });
+  s = slide(P4);
+  title(s, "自分一人では解決できないことは、\n相談していい。", { size:30, h:1.7 });
+  band(s, "仲間や指導者と一緒に考えることも、\n自分で選べる行動の一つ。",
+    { y:3.1, h:1.35, size:21 });
 
-  /* ===== 33 信頼 ===== */
+  s = slide(P4);
+  title(s, "結果目標を叶えるための「数値目標」", { size:29 });
+  bullets(s, ["ベンチプレスの記録を5kgアップする",
+              "キックの成功率を85%にする",
+              "100mの自己ベストを目指す"], { y:2.2, size:19, gap:0.66 });
+  band(s, "何を、いつまでに、どのくらい。", { y:4.35, h:0.85, size:21 });
+
+  s = slide(P4);
+  title(s, "それを叶えるための「行動目標」", { size:30 });
+  body(s, "ベンチプレスの記録を5kgアップするために、自分がどんな行動をするのか。",
+    { y:1.85, h:0.5, size:17, color:C.soft });
+  bullets(s, ["トレーニング前の柔軟を取り入れる",
+              "ご飯を何グラム増やして食べる"], { y:2.6, size:20, gap:0.7 });
+
+  s = slide(P4, { dark:true });
+  title(s, "ここまで決めるのが、大切です。", { y:1.3, size:32 });
+  card(s, ["毎日、いつ、どれくらいやるのか。",
+           "できた・できないを、どう判断するのか。"],
+       { y:2.5, gap:0.9, size:21, bold:true, col:C.ink, tint:C.white });
+
+  s = slide(P4);
+  title(s, "目的から、今日の行動まで。", { size:30, y:0.68 });
+  [["目的","仲間と勝つ喜びを味わいたい"],
+   ["結果目標","花園出場"],
+   ["数値目標","ベンチプレスの記録を5kgアップ"],
+   ["行動目標","トレーニング前の柔軟を取り入れる"]].forEach(([k,v], i) => {
+    const yy = 1.72 + i*0.88;
+    const lastRow = i === 3;
+    s.addShape(pres.ShapeType.roundRect, { x:0.5, y:yy, w:1.9, h:0.62,
+      fill:{ color: lastRow ? C.wine : C.pale }, line:{ color: lastRow ? C.wine : C.pale }, rectRadius:0.06 });
+    s.addText(k, T({ x:0.5, y:yy, w:1.9, h:0.62, fontSize:15, bold:true,
+      color: lastRow ? C.white : C.wine, align:"center", valign:"middle" }));
+    s.addText(v, T({ x:2.6, y:yy, w:6.9, h:0.62, fontSize:19,
+      color:C.ink, bold:lastRow, valign:"middle" }));
+    if (i < 3) s.addText("↓", T({ x:0.5, y:yy+0.62, w:1.9, h:0.26, fontSize:14,
+      color:C.wine, align:"center", valign:"middle", bold:true }));
+  });
+
+  /* ============ ⑤ 自分との信頼関係 ============ */
+  ask("なぜ、行動目標を決めて\n毎日やることが大切なのか。",
+      { size:33, phase:P5, sub:"やったら強くなるから。それはそうなんですが、もう一つあります。" });
+
   s = slide(P5);
-  title(s, "どんな人を、信頼できるだろう？", { size:32 });
-  card(s, ["自分との約束を守ってくれる人。", "言ったことを行動に移してくれる人。"],
-       { y:2.15, gap:0.82, size:20, bold:true, col:C.ink });
-  band(s, "信頼は、日々の行動の積み重ねで育つ。", { y:4.15, h:0.85, size:21 });
+  title(s, "筋トレを30回3セットやると決めた、\n2人の友人がいます。", { size:29, h:1.7 });
+  twocol(s, "Aさん", ["毎日、決まった時間に","決まった回数を","やり続けた"],
+            "Bさん", ["3日だけ頑張って","その後は","やらなくなった"],
+         { y:2.75, size:17, gap:0.5, rowH:0.44, flip:true });
 
-  /* ===== 34 自分との関係 ===== */
+  ask("あなたは、どちらの友人を\n信頼したいと思いますか？", { size:34, phase:P5 });
+
+  s = slide(P5, { dark:true });
+  s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
+    fill:{ color:C.wine }, line:{ color:C.wine } });
+  title(s, "信頼は、約束を守ること、\n行動することで得られる。", { y:1.9, size:34 });
+  band(s, "これは、自分との関係も同じです。", { y:4.0, h:0.95, size:23 });
+
   s = slide(P5);
-  title(s, "自分との関係も、同じ。", { size:32, y:0.7 });
-  flow(s, ["自分でやると決める。", "実行する。", "できたことに気づく。", "自己信頼が育つ。"],
-       { y:1.72, boxH:0.62, gapH:0.3, size:19, last:true });
+  title(s, "自分との信頼関係の、育て方。", { size:30, y:0.62 });
+  flow(s, ["自分でやると決める", "実行する", "できたことに気づく",
+           "できなかったら、改善してやると決める", "自己信頼が育つ"],
+       { y:1.5, boxH:0.58, gapH:0.26, size:18, x:1.9, w:6.2, last:true });
 
-  /* ===== 35 問い ===== */
   ask("試合で本当に苦しくなった時、\n誰を頼りますか？", { size:33, phase:P5 });
 
-  /* ===== 36 自分を信じる ===== */
   s = slide(P5);
   title(s, "自分を信じられる自分をつくる。", { size:32 });
   card(s, ["これだけ練習してきた。",
@@ -383,25 +392,15 @@ async function build() {
            "だから、自分なら次の行動ができる。"],
        { y:2.25, gap:0.78, size:20, bold:true, col:C.ink });
 
-  /* ===== 37 できなかったら ===== */
-  s = slide(P5);
-  title(s, "自分で決めたことが、できなかったら？", { size:29 });
-  bullets(s, ["なぜできなかったのかを考える",
-              "必要であれば行動を見直す",
-              "もう一度始める"], { y:2.1, size:20, gap:0.66 });
-  band(s, "これも、メンタルトレーニング。", { y:4.3, h:0.85, size:22 });
-
-  /* ===== 38 定義 ===== */
   s = slide(P5);
   title(s, "メンタルトレーニングとは？", { size:30, y:0.68 });
   flow(s, ["自分の本音を知る", "今の自分を受け入れる", "自分で考え、行動する",
            "自己信頼 ― 自分を信じる力"],
        { y:1.7, boxH:0.62, gapH:0.3, size:19, last:true });
 
-  /* ===== 39 事例 ===== */
   s = slide(P5);
   title(s, "失敗しても、自己ベストを更新した選手", { size:28 });
-  body(s, "パワーリフティング選手の、実際の変化です。", { y:1.8, h:0.4, size:17, color:C.muted });
+  body(s, "パワーリフティング選手の、実際の変化です。", { y:1.8, h:0.4, size:17, color:C.soft });
   card(s, ["失敗した試技があっても、残りの試技に取り組んだ。",
            "トータル自己ベスト ＋7.5kg"],
        { y:2.35, gap:0.82, size:20, bold:true, col:C.ink });
@@ -409,35 +408,32 @@ async function build() {
             "　 メンタルトレーニングだけで記録が伸びた、という話ではありません。",
     T({ x:0.5, y:4.3, w:9, h:0.8, fontSize:13, color:C.soft, lineSpacing:21 }));
 
-  /* ===== 40 ことば ===== */
   s = slide(P5, { dark:true });
   s.addShape(pres.ShapeType.rect, { x:0.5, y:1.45, w:0.9, h:0.05,
     fill:{ color:C.wine }, line:{ color:C.wine } });
-  title(s, "「この結果に0点を付けなかった\n　自分を褒めたい」", { y:1.9, size:32, x:0.5, w:9 });
+  title(s, "「この結果に0点を付けなかった\n　自分を褒めたい」", { y:1.9, size:32 });
   s.addText("大会終了後の、選手の言葉です。",
     T({ x:0.5, y:4.3, w:9, h:0.4, fontSize:16, color:C.soft }));
 
-  /* ===== 41 ミス ===== */
   s = slide(P5);
   title(s, "試合中に、パスをミスしたら？", { size:32 });
   band(s, "そのミスをずっと引きずっていたら、\n次のプレーはどうなるだろう？",
     { y:2.5, h:1.35, size:22 });
 
-  /* ===== 42 次のプレー ===== */
   s = slide(P5);
   title(s, "過ぎたプレーは変えられない。\n次のプレーは選べる。", { size:32, h:1.8 });
   band(s, "失敗しない選手になることだけではなく、\n失敗しても次に進める選手になる。",
-    { y:3.15, h:1.35, size:21, fill:C.wine });
+    { y:3.15, h:1.35, size:21 });
 
-  /* ===== 43 個人ワーク ===== */
+  /* ============ ⑥ 今日から何をするか ============ */
   s = slide(P6, { dark:true });
   s.addText("個人ワーク", T({ x:0.5, y:0.95, w:4, h:0.45, fontSize:20, bold:true,
     color:C.wine, charSpacing:3 }));
   title(s, "自分の目標を決めよう", { y:1.5, size:32 });
   [["目的","何のためにラグビーをする？"],
-   ["最終目標","何を達成したい？"],
+   ["結果目標","何を達成したい？"],
    ["数値目標","いつまでに、何を、どのくらい伸ばしたい？"],
-   ["行動目標","そのために今日から何をする？"]].forEach(([k,v], i) => {
+   ["行動目標","毎日、いつ、どれくらいやる？"]].forEach(([k,v], i) => {
     const yy = 2.5 + i*0.66;
     s.addShape(pres.ShapeType.roundRect, { x:0.5, y:yy, w:1.9, h:0.56,
       fill:{ color:C.wine }, line:{ color:C.wine }, rectRadius:0.06 });
@@ -448,22 +444,20 @@ async function build() {
     s.addText(v, T({ x:2.9, y:yy, w:6.4, h:0.56, fontSize:17, color:C.ink, valign:"middle" }));
   });
 
-  /* ===== 44 確認 ===== */
   s = slide(P6);
   title(s, "自分で決めた行動を、確認しよう。", { size:30 });
   bullets(s, ["具体的な行動になっている？",
               "自分で選べる行動になっている？",
-              "今の生活の中で取り組めそう？"], { y:2.05, size:19, gap:0.64 });
-  band(s, "自分自身が納得して決めることが大切。", { y:4.25, h:0.85, size:21 });
+              "毎日、いつやるか決まっている？",
+              "できた・できないを判断できる？"], { y:2.0, size:19, gap:0.6 });
+  band(s, "自分自身が納得して決めることが大切。", { y:4.5, h:0.8, size:21 });
 
-  /* ===== 45 一人ではできない ===== */
   s = slide(P6);
   title(s, "ラグビーは、一人ではできない。", { size:32 });
   body(s, "一人ひとりの目的が違っていても、\n共通の目標に向かって協力することはできる。",
     { y:2.1, size:20, ls:36 });
   band(s, "まずは、仲間の気持ちを知ることから。", { y:4.2, h:0.85, size:21 });
 
-  /* ===== 46–49 チームワーク ===== */
   [["チームワーク ①", "自分たちが本当に目指したい目標は？",
     "花園出場という目標について、\n今、自分はどんな気持ちを持っている？"],
    ["チームワーク ②", "どんなチームになりたい？",
@@ -480,22 +474,20 @@ async function build() {
     t.addText(sub, T({ x:0.5, y:3.3, w:9, h:1.3, fontSize:19, color:C.soft, lineSpacing:32 }));
   });
 
-  /* ===== 50 今日から ===== */
+  /* ============ おわりに ============ */
   s = slide("おわりに");
   title(s, "メンタルトレーニングが\n始まるのは、今日から。", { size:32, h:1.8 });
   band(s, "筋肉が一日では強くならないように、\n心も一日では強くならない。",
     { y:3.15, h:1.35, size:22 });
 
-  /* ===== 51 高校生活 ===== */
   s = slide("おわりに");
   title(s, "自分で選択してきた高校生活を。", { size:32, y:0.75 });
-  body(s, "引退する時に、", { y:1.95, h:0.4, size:18, color:C.muted });
+  body(s, "引退する時に、", { y:1.95, h:0.4, size:18, color:C.soft });
   flow(s, ["自分で考え、", "自分で決め、", "自分で行動してきた"],
        { y:2.5, boxH:0.6, gapH:0.26, size:20, x:3.0, w:4.0, last:true });
   s.addText("と思えるように。", T({ x:3.0, y:4.74, w:4.0, h:0.4, fontSize:18,
-    color:C.muted, align:"right" }));
+    color:C.soft, align:"right" }));
 
-  /* ===== 52 結び ===== */
   s = slide(null, { dark:true });
   s.addShape(pres.ShapeType.rect, { x:0.7, y:1.2, w:1.1, h:0.05,
     fill:{ color:C.wine }, line:{ color:C.wine } });
