@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>ワークシート</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm 15mm; }
+  :root{ --wine:#7A1524; --ink:#141416; --soft:#3B3634; --mute:#6B6360;
+         --rose:#FAF3F4; --line:#C9BFBF; --warm:#F5F1F0; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"IPAPGothic","IPAGothic",sans-serif;
+        color:var(--ink); font-size:10.5pt; line-height:1.5; }
+  .page{ page-break-after:always; }
+  .page:last-child{ page-break-after:auto; }
+
+  .head{ border-bottom:2px solid var(--wine); padding-bottom:5mm; margin-bottom:6mm; }
+  .ttl{ font-size:15pt; font-weight:700; letter-spacing:.02em; }
+  .sub{ font-size:9.5pt; color:var(--mute); margin-top:1.5mm; }
+  .meta{ margin-top:4mm; display:flex; gap:10mm; font-size:9.5pt; color:var(--soft); }
+  .meta span{ flex:1; border-bottom:1px solid var(--line); padding-bottom:1.5mm; }
+
+  .step{ display:inline-block; background:var(--wine); color:#fff; font-size:9pt;
+         font-weight:700; padding:1mm 3mm; border-radius:2mm; letter-spacing:.08em; }
+  .q{ margin-top:5mm; }
+  .qh{ font-size:12.5pt; font-weight:700; margin:2mm 0 1mm; }
+  .qn{ font-size:9pt; color:var(--mute); margin-bottom:2mm; }
+  .lines div{ border-bottom:1px solid var(--line); height:11mm; }
+
+  .note{ background:var(--rose); border-left:3px solid var(--wine);
+         padding:3mm 4mm; font-size:9.5pt; color:var(--soft); margin:4mm 0 0; }
+  .note b{ color:var(--wine); }
+
+  table{ width:100%; border-collapse:collapse; margin-top:3mm; }
+  th{ background:var(--wine); color:#fff; font-size:9.5pt; font-weight:700;
+      width:26mm; padding:3mm; text-align:left; vertical-align:top;
+      border:1px solid var(--wine); }
+  th small{ display:block; font-weight:400; font-size:8pt; opacity:.9; margin-top:1mm; }
+  td{ border:1px solid var(--line); padding:3mm; height:22mm; vertical-align:top; }
+  td .hint{ font-size:8.5pt; color:var(--mute); }
+
+  .chk{ margin-top:5mm; }
+  .chk li{ list-style:none; margin:0 0 3mm; font-size:10.5pt; }
+  .chk li::before{ content:""; display:inline-block; width:4mm; height:4mm;
+      border:1.5px solid var(--wine); margin-right:3mm; vertical-align:-0.5mm; }
+  ul{ padding:0; margin:0; }
+
+  .foot{ margin-top:6mm; font-size:9pt; color:var(--mute); text-align:right; }
+  .big{ background:var(--wine); color:#fff; padding:4mm 5mm; border-radius:2mm;
+        font-size:11pt; font-weight:700; margin-top:5mm; }
+</style></head><body>
+
+<div class="page">
+  <div class="head">
+    <div class="ttl">本番で自分を信じられる選手になるために</div>
+    <div class="sub">毎日の行動が、心の強さをつくる。　／　佐藤 栞</div>
+    <div class="meta"><span>学年・クラス</span><span>名前</span><span>日付</span></div>
+  </div>
+
+  <span class="step">PART 1</span>
+  <div class="qh" style="margin-top:3mm;">自分の本当の気持ちを知ろう</div>
+  <div class="qn">かっこいい答えを書く必要はありません。まだ分からなくても大丈夫です。</div>
+
+  <div class="q">
+    <div class="qh">1　なぜ、ラグビーを始めたのか？</div>
+    <div class="qn">立派な理由でなくて大丈夫。友達に誘われたから、でもいい。</div>
+    <div class="lines"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <div class="q">
+    <div class="qh">2　ラグビーをしていて、どんな時に楽しいと感じるのか？</div>
+    <div class="qn">「試合」ではなく、いつの、どの場面か。そこまで書いてみる。</div>
+    <div class="lines"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <div class="q">
+    <div class="qh">3　引退する時、どんな自分になっていたら嬉しい？</div>
+    <div class="qn">どんな経験ができたら「ラグビーをやっていてよかった」と思えるだろう？<br>
+      勝つこと以外も書いていい。まだ分からなければ「分からない」と書く。</div>
+    <div class="lines"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <div class="note"><b>この3つは、裏で使います。</b>消さないでおいてください。</div>
+</div>
+
+<div class="page">
+  <span class="step">PART 2</span>
+  <div class="qh" style="margin-top:3mm;">自分の目標を決めよう</div>
+  <div class="qn">表に書いた3つを、もう一度見てから書いてください。</div>
+
+  <table>
+    <tr><th>目的<small>何のために？</small></th>
+        <td><span class="hint">表の3つを、一言にすると？</span></td></tr>
+    <tr><th>最終目標<small>何を達成する？</small></th>
+        <td><span class="hint">例：花園出場</span></td></tr>
+    <tr><th>数値目標<small>いつまでに、何を、どのくらい？</small></th>
+        <td><span class="hint">例：パス練習 10回中5回成功 → 10回中8回成功</span></td></tr>
+    <tr><th>行動目標<small>今日から何をする？</small></th>
+        <td><span class="hint">例：毎回の練習で意識するポイントを一つ決める</span></td></tr>
+  </table>
+
+  <div class="chk">
+    <div class="qh">書けたら、3つ確認する</div>
+    <ul>
+      <li>具体的な行動になっている？</li>
+      <li>自分で選べる行動になっている？（相手や勝敗に左右されない）</li>
+      <li>今の生活の中で、取り組めそう？</li>
+    </ul>
+  </div>
+
+  <div class="big">自分で決めたことが、できなかったら。<br>
+    自分を責めるのではなく、なぜできなかったのかを考えて、もう一度始める。<br>
+    これも、メンタルトレーニングです。</div>
+
+  <div class="foot">筋肉が一日では強くならないように、心も一日では強くならない。</div>
+</div>
+
+</body></html>
